@@ -102,7 +102,7 @@ input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(
 <img src="fase3.jpg" alt="" style="opacity:0">
 <button id="via" type="button">Accendi il Natale (con musica)</button>
 </div>
-<figure id="prova"><img src="grazie.jpg" width="1000" height="1100" alt="Schermata di Save the Children: Grazie per la donazione! La tua donazione è andata a buon fine!"><figcaption>Niente scherzi: fatta davvero.</figcaption></figure>
+<figure id="prova"><img src="grazie.jpg" width="1000" height="1100" alt="Schermata di Save the Children: Grazie per la donazione! La tua donazione è andata a buon fine!"><figcaption>Il nostro regalo di Natale</figcaption></figure>
 </div>
 <div id="riga"><div id="conta">Lucine accese: 0</div><button id="audio" type="button">Musica: sì</button></div>
 <div id="testi" aria-live="polite">
@@ -112,12 +112,12 @@ input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(
 <div class="fine"><p class="big">Quest'anno niente regali: abbiamo fatto una donazione a Save the Children, anche a nome tuo.</p>
 <a href="https://www.savethechildren.it/" target="_blank" rel="noopener"><img src="logo.svg" alt="Save the Children, vai al sito"></a>
 <p>Buon Natale da Lorenzo, Silvia, Isaac e Poldo.</p></div>
-<div><p class="big">Ecco la prova.</p><p>È l'unica cosa seria di tutta la cartolina. Grazie e buon Natale!</p></div>
+<div><p class="big">Grazie di cuore!</p><p>Un pezzetto di questo regalo è anche tuo. Buon Natale!</p></div>
 </div>
 <div id="comandi">
 <button id="play" type="button">Pausa</button>
 <div class="sl"><input id="fase" type="range" min="0" max="400" value="0" aria-label="Livello di spirito natalizio">
-<div class="tac" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span><span>Aiuto</span><span>Prova</span></div></div>
+<div class="tac" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span><span>Aiuto</span><span>Grazie</span></div></div>
 </div>
 </div>
 </main>
@@ -128,7 +128,7 @@ input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(
 const $=i=>document.getElementById(i), im=[...document.querySelectorAll('#foto img')], tx=[...$('testi').children], s=$('fase'), b=$('play');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HOLD=[1900,1900,2400,5000], MOVE=550;           // ms di sosta su ogni fase, ms di passaggio
-const names=['0%','50%','100%','Aiuto','La prova'], COL=['#ff3b3b','#ffd23c','#4be36b','#4db8ff','#ff6ad5','#ff9a2e'];
+const names=['0%','50%','100%','Aiuto','Grazie'], COL=['#ff3b3b','#ffd23c','#4be36b','#4db8ff','#ff6ad5','#ff9a2e'];
 const clamp=(x,a=0,z=1)=>Math.max(a,Math.min(z,x));
 
 // oggetti a caso: [disegno, x y del cappello, posizione larga, posizione telefono, rotazione]
@@ -151,7 +151,7 @@ function show(x){
   im[1].style.opacity=clamp(x); im[2].style.opacity=clamp(x-1);
   const n=Math.round(x); tx.forEach((t,i)=>t.classList.toggle('on',i===n));
   document.body.className=n>3?'f3 f4':'f'+n; s.setAttribute('aria-valuetext',names[n]);
-  $('conta').textContent=x>=3.5?'Donazione: 1 (questa è vera)':x>=2.95?'Lucine: ci vedono dallo spazio':'Lucine accese: '+(x<.5?'0':x<=1.02?'2 (versione ufficiale)':Math.round(2+(x-1)*1845).toLocaleString('it-IT',{useGrouping:'always'}));
+  $('conta').textContent=x>=3.5?'La lucina più bella: questa':x>=2.95?'Lucine: ci vedono dallo spazio':'Lucine accese: '+(x<.5?'0':x<=1.02?'2 (versione ufficiale)':Math.round(2+(x-1)*1845).toLocaleString('it-IT',{useGrouping:'always'}));
 }
 function label(){b.textContent=run?'Pausa':v>=3.99?'Rivedi':'Avvia'}
 function halt(){run=false;clearTimeout(timer);cancelAnimationFrame(raf);label()}
