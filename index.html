@@ -25,6 +25,12 @@ h1{font:700 clamp(23px,5.4vw,32px)/1.05 "Oleo Script",Georgia,serif;margin:2px 0
 h1{display:grid;align-items:center}h1>*{grid-area:1/1}h1 b{visibility:hidden}
 .f3 h1 span{visibility:hidden}
 .f3 h1 b{visibility:visible;font:900 clamp(33px,9.4vw,54px)/1 Impact,"Arial Black",sans-serif;white-space:nowrap;background:linear-gradient(90deg,#e8202f,#f28a1c,#d9a800,#1f9e46,#1e78d6,#c22fae,#e8202f) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transform:skewX(-10deg) rotate(-2deg)}
+#scena{position:relative}
+#prova{position:absolute;left:15%;bottom:4px;width:70%;margin:0;padding:8px 8px 0;background:#fff;border-radius:4px;box-shadow:0 6px 22px #0009;opacity:0;visibility:hidden;transform:translateY(40px) rotate(9deg) scale(.7);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .2s,visibility .2s}
+#prova img{display:block;width:100%;height:auto}
+#prova figcaption{padding:5px 0 7px;font:400 clamp(16px,4.2vw,23px)/1.1 "Oleo Script",Georgia,serif}
+.f4 #prova{opacity:1;visibility:visible;transform:rotate(-1.5deg)}
+.f4 h1{visibility:hidden}.f4 h1 b{visibility:hidden}.f4 #foto img{filter:brightness(.55)}
 #via{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:max-content;max-width:94%;padding:0 22px;min-height:52px;border-radius:26px;font-size:18px;border:3px solid #ffe27a;box-shadow:0 4px 0 #0006}
 #via[hidden]{display:none}
 #riga{display:flex;white-space:nowrap;justify-content:center;align-items:center;gap:0 8px}
@@ -37,8 +43,8 @@ h1{display:grid;align-items:center}h1>*{grid-area:1/1}h1 b{visibility:hidden}
 #testi>.on{opacity:1;visibility:visible}
 #testi p{margin:0 0 4px;text-wrap:balance}
 .big{font:400 clamp(20px,4.8vw,25px)/1.2 "Oleo Script",Georgia,serif}
-#testi>div:not(:last-child){align-self:center;font-size:18px}
-#testi>div:not(:last-child) .big{font-size:clamp(28px,7vw,36px);margin-bottom:8px}
+#testi>div:not(.fine){align-self:center;font-size:18px}
+#testi>div:not(.fine) .big{font-size:clamp(28px,7vw,36px);margin-bottom:8px}
 #testi a{display:inline-block;padding:7px 12px;background:#fff;border-radius:6px}
 #testi a img{display:block;height:34px;width:auto}
 #comandi{display:flex;align-items:center;gap:12px;margin-top:8px}
@@ -68,6 +74,7 @@ input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(
  .f3 #slitta{animation:vola 4.5s linear infinite}
  .f3 h1 b{animation:arco 2.5s linear infinite,pulsa .6s ease-in-out infinite alternate}
  .f3 #card{animation:trema .7s ease-in-out infinite alternate}
+ .f4 #card{animation:none}
  .f3 #slitta .z{animation:corri .3s ease-in-out infinite alternate}
 }
 @keyframes balla{from{transform:rotate(-9deg)}to{transform:rotate(9deg) translateY(-6px)}}
@@ -87,6 +94,7 @@ input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(
 <g><path d="M6 30q2 26 18 26h34q12 0 10-18l-24 2q-8 0-12-14z" fill="#e8202f"/><path d="M4 66h62q12 0 10-12M20 56v10M52 56v10" fill="none" stroke="#ffe27a" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="28" r="11" fill="#ffd23c"/><path d="M52 27l11 3-11 4z" fill="#f28a1c"/><circle cx="45" cy="25" r="2" fill="#222"/><path d="M31 20Q34 2 24 4q14-8 27 14z" fill="#e8202f"/><rect x="29" y="16" width="25" height="6" rx="3" fill="#fff"/><circle cx="24" cy="6" r="4" fill="#fff"/></g>
 </svg>
 <div id="card">
+<div id="scena">
 <h1><span>Quanto spirito natalizio c'è in casa?</span><b>BUON NATALE!!!</b></h1>
 <div id="foto">
 <img src="fase1.jpg" alt="Lorenzo e Silvia sul divano di casa con i cani Isaac e Poldo">
@@ -94,19 +102,22 @@ input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(
 <img src="fase3.jpg" alt="" style="opacity:0">
 <button id="via" type="button">Accendi il Natale (con musica)</button>
 </div>
+<figure id="prova"><img src="grazie.jpg" width="1000" height="1100" alt="Schermata di Save the Children: Grazie per la donazione! La tua donazione è andata a buon fine!"><figcaption>Niente scherzi: fatta davvero.</figcaption></figure>
+</div>
 <div id="riga"><div id="conta">Lucine accese: 0</div><button id="audio" type="button">Musica: sì</button></div>
 <div id="testi" aria-live="polite">
 <div class="on"><p class="big">Natale a casa nostra.</p><p>Unico addobbo: i calzini del Grinch.</p></div>
 <div><p class="big">Silvia ha detto: «Mettiamo due lucine».</p><p>Due.</p></div>
 <div><p class="big">La situazione è sfuggita di mano.</p><p>I cani non erano stati consultati. Il cactus nemmeno.</p></div>
-<div><p class="big">Quest'anno niente regali: abbiamo fatto una donazione a Save the Children, anche a nome tuo.</p>
+<div class="fine"><p class="big">Quest'anno niente regali: abbiamo fatto una donazione a Save the Children, anche a nome tuo.</p>
 <a href="https://www.savethechildren.it/" target="_blank" rel="noopener"><img src="logo.svg" alt="Save the Children, vai al sito"></a>
 <p>Buon Natale da Lorenzo, Silvia, Isaac e Poldo.</p></div>
+<div><p class="big">Ecco la prova.</p><p>È l'unica cosa seria di tutta la cartolina. Grazie e buon Natale!</p></div>
 </div>
 <div id="comandi">
 <button id="play" type="button">Pausa</button>
-<div class="sl"><input id="fase" type="range" min="0" max="300" value="0" aria-label="Livello di spirito natalizio">
-<div class="tac" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span><span>Aiuto</span></div></div>
+<div class="sl"><input id="fase" type="range" min="0" max="400" value="0" aria-label="Livello di spirito natalizio">
+<div class="tac" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span><span>Aiuto</span><span>Prova</span></div></div>
 </div>
 </div>
 </main>
@@ -116,8 +127,8 @@ input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(
 {
 const $=i=>document.getElementById(i), im=[...document.querySelectorAll('#foto img')], tx=[...$('testi').children], s=$('fase'), b=$('play');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const HOLD=[1900,1900,2400], MOVE=550;           // ms di sosta su ogni fase, ms di passaggio
-const names=['0%','50%','100%','Aiuto'], COL=['#ff3b3b','#ffd23c','#4be36b','#4db8ff','#ff6ad5','#ff9a2e'];
+const HOLD=[1900,1900,2400,5000], MOVE=550;           // ms di sosta su ogni fase, ms di passaggio
+const names=['0%','50%','100%','Aiuto','La prova'], COL=['#ff3b3b','#ffd23c','#4be36b','#4db8ff','#ff6ad5','#ff9a2e'];
 const clamp=(x,a=0,z=1)=>Math.max(a,Math.min(z,x));
 
 // oggetti a caso: [disegno, x y del cappello, posizione larga, posizione telefono, rotazione]
@@ -136,13 +147,13 @@ $('oggetti').innerHTML=OG.map(([d,hx,hy,x,y,mx,my,r])=>`<div class="og" style="-
 
 let v=0, run=false, timer=0, raf=0;
 function show(x){
-  v=x; s.value=Math.round(x*100); s.style.setProperty('--p',x/3*100+'%');
+  v=x; s.value=Math.round(x*100); s.style.setProperty('--p',x/4*100+'%');
   im[1].style.opacity=clamp(x); im[2].style.opacity=clamp(x-1);
   const n=Math.round(x); tx.forEach((t,i)=>t.classList.toggle('on',i===n));
-  document.body.className='f'+n; s.setAttribute('aria-valuetext',names[n]);
-  $('conta').textContent=x>=2.95?'Lucine: ci vedono dallo spazio':'Lucine accese: '+(x<.5?'0':x<=1.02?'2 (versione ufficiale)':Math.round(2+(x-1)*1845).toLocaleString('it-IT',{useGrouping:'always'}));
+  document.body.className=n>3?'f3 f4':'f'+n; s.setAttribute('aria-valuetext',names[n]);
+  $('conta').textContent=x>=3.5?'Donazione: 1 (questa è vera)':x>=2.95?'Lucine: ci vedono dallo spazio':'Lucine accese: '+(x<.5?'0':x<=1.02?'2 (versione ufficiale)':Math.round(2+(x-1)*1845).toLocaleString('it-IT',{useGrouping:'always'}));
 }
-function label(){b.textContent=run?'Pausa':v>=2.99?'Rivedi':'Avvia'}
+function label(){b.textContent=run?'Pausa':v>=3.99?'Rivedi':'Avvia'}
 function halt(){run=false;clearTimeout(timer);cancelAnimationFrame(raf);label()}
 function glide(to,ms,done){
   cancelAnimationFrame(raf);
@@ -153,10 +164,10 @@ function glide(to,ms,done){
 }
 function next(){
   const n=Math.floor(v+.01);
-  if(n>=3){halt();return}
+  if(n>=4){halt();return}
   timer=setTimeout(()=>glide(n+1,MOVE,next),HOLD[n]);
 }
-function start(){$('via').hidden=true;if(v>=2.99)show(0);run=true;label();next()}
+function start(){$('via').hidden=true;if(v>=3.99)show(0);run=true;label();next()}
 
 // musica: il browser la permette solo dopo un tocco
 let ac=null,mus=null,muto=false,passo=0,giro=0,quando=0,fase=-1;
@@ -173,7 +184,7 @@ function avanti(){
   if(ac.state!=='running')return;
   if(quando<ac.currentTime)quando=ac.currentTime+.03;
   while(quando<ac.currentTime+.14){
-    const n=Math.round(v);
+    const n=Math.min(3,Math.round(v));
     if(n!==fase){if(n<2||fase<2){passo=0}if(n===3)giro=0;fase=n}
     mus.passo(n,passo,quando,giro);quando+=mus.durata(n,giro);
     if(++passo>=mus.lungo){passo=0;giro++}
@@ -188,7 +199,7 @@ s.addEventListener('input',()=>{$('via').hidden=true;const x=s.value/100;halt();
 s.addEventListener('change',()=>glide(Math.round(v),200,label));
 s.addEventListener('keydown',e=>{
   const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];
-  if(d){e.preventDefault();$('via').hidden=true;suona();halt();glide(clamp(Math.round(v)+d,0,3),300,label)}
+  if(d){e.preventDefault();$('via').hidden=true;suona();halt();glide(clamp(Math.round(v)+d,0,4),300,label)}
 });
 
 // sfondo: colore, raggi e fili di lucine su un canvas; neve sull'altro
@@ -216,7 +227,7 @@ function draw(now){
   // telefono in affanno: meno risoluzione, meno fili, meno neve
   if(!leggero&&v>2.5&&!document.hidden){lento=now-last>30?lento+1:Math.max(0,lento-1);if(lento>45){leggero=true;size();fl.length=140;FILI.length=26}}
   const t=calm?0:now,dt=Math.min(.05,(now-last)/1000);last=now;
-  const n=Math.min(2,Math.floor(v)),k=v-n,c=BG[n].map((q,i)=>Math.round(q+(BG[n+1][i]-q)*k));
+  const n=Math.min(2,Math.floor(v)),k=Math.min(1,v-n),c=BG[n].map((q,i)=>Math.round(q+(BG[n+1][i]-q)*k));
   A.globalAlpha=1;A.fillStyle=`rgb(${c})`;A.fillRect(0,0,W,H);
   const ray=clamp(v-1);
   if(ray>0){A.globalAlpha=ray*.13;A.fillStyle='#fff';const R=W+H;
@@ -243,7 +254,7 @@ function draw(now){
     B.globalAlpha=1;B.fillStyle='#fff';B.beginPath();
     for(let x=q.left+6,i=0;x<q.right-4;x+=15,i++){const z=w*(9+rnd(i,7)*8);B.moveTo(x+z,q.top-2);B.arc(x,q.top-2,z,0,7)}B.fill();
     // fari da discoteca
-    B.save();B.beginPath();B.rect(0,0,W,H);B.rect(q.left,h.bottom,q.width,q.bottom-h.bottom);B.rect(q.left,q.top+8,q.width,h.top-q.top-8);B.clip('evenodd');
+    B.save();B.beginPath();B.rect(0,0,W,H);if(v>3.4)B.rect(q.left,q.top+8,q.width,q.height-8);else{B.rect(q.left,h.bottom,q.width,q.bottom-h.bottom);B.rect(q.left,q.top+8,q.width,h.top-q.top-8)}B.clip('evenodd');
     ['#ff3b3b','#4be36b','#4db8ff','#ffd23c'].forEach((c,i)=>{const x=W*(i+.5)/4,a=Math.sin(t/900+i*1.7)*.6;B.globalAlpha=w*.13;B.fillStyle=c;B.beginPath();B.moveTo(x,-10);B.lineTo(x+Math.sin(a-.11)*H*1.3,Math.cos(a-.11)*H*1.3);B.lineTo(x+Math.sin(a+.11)*H*1.3,Math.cos(a+.11)*H*1.3);B.fill()});
     if(!calm){
       // fuochi d'artificio
